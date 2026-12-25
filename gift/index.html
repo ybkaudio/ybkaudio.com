@@ -446,7 +446,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
   function demo(path, body) {
     return new Promise(function (res) {
       setTimeout(function () {
-        if (state.friend && path === "/gift/check") res(/^full@/.test(body.email) ? { ok: false, code: "LINK_FULL", message: "This gift link has already been used by 3 friends." } : { ok: true, allow: 1, got: [], left: 1 });
+        if (state.friend && path === "/gift/check") res({ ok: true, allow: 1, got: [], left: 1 });
         else if (path === "/gift/check") res(/^late@/.test(body.email) ? { ok: false, message: "This gift is for people who got our apps before Dec 25." } : /^no@/.test(body.email) ? { ok: false, message: "Hmm, we can't find that email. Try the one you used to get our app." } : { ok: true, allow: 1, got: [], left: 1 });
         else { var g = state.got.concat([SLUG[body.pick]]); res({ ok: true, ip: demoIp(body.email), set: demoSet(body.email, g), share: { code: "k7m2q9", reward: body.pick === "mc" ? "visualize" : "console" }, message: "Done! Check your inbox for your " + (body.pick === "mc" ? "MultiConsole" : "Visualize") + " license." }); }
       }, 500);
@@ -572,7 +572,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
   // Preview only: switch between the cases. Not shown on the real page.
   if (DEMO && /[?&]cases=1/.test(location.search + location.hash) || window.GIFT_CASES) {
     FRIEND = true;
-    var CASES = [["Picks one app", "one@example.com", false], ["Has Instrument Player", "player@example.com", false], ["Has Pro", "pro@example.com", false], ["Friend's link", "friend@example.com", true], ["Friend's link, used up", "full@example.com", true]];
+    var CASES = [["Picks one app", "one@example.com", false], ["Has Instrument Player", "player@example.com", false], ["Has Pro", "pro@example.com", false], ["Friend's link", "friend@example.com", true]];
     var bar = document.createElement("label"); bar.className = "pv";
     bar.innerHTML = '<select aria-label="Preview case">' + CASES.map(function (c, i) { return '<option value="' + i + '">' + c[0] + "</option>"; }).join("") + "</select>";
     document.body.appendChild(bar);
