@@ -19,8 +19,8 @@
         "version": "1.0.0",
         "url": "https://ybk-license-webhook.ybkaudio.workers.dev/dl/mixalign-mac?src=update",
         "file": "https://github.com/ybkaudio/ybkaudio.com/releases/download/mixalign-1.0.0/MixAlign-1.0.0.dmg",
-        "sha256": "cbe62fd5936ce80ff77fb048f92dfb31542c0699b13205f954f9b52c061df9ba",
-        "size": 197377452,
+        "sha256": "b401cd5a79d8a434bc679fc8e95f75d0544db5f0c193071686458f64915e2e5a",
+        "size": 195946734,
         "released": "2026-11-03"
     }
 }
