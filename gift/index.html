@@ -85,11 +85,13 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
 .card .knobs{display:flex;flex-wrap:wrap;gap:6px;padding-inline:6px}
 .card .knobs b{width:100%;font:600 13px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .card .knobs span{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;font-size:13px;color:var(--s1)}
-.card .soon{margin:0 6px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--s2)}
+.card .soon{display:none;margin:0 6px;font-size:13px;color:var(--s2)}
+.card.picked .soon{display:block}
 .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-inline:6px}
 .card h3{font:900 26px/1 var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
 .price{font:900 24px/1 var(--f-display);white-space:nowrap}
 .price s{font:500 15px var(--f-body);color:var(--muted);margin-left:6px}
+.card .why{padding-inline:6px;font-size:16px;line-height:1.45;font-weight:500;color:#fff}
 .card ul{list-style:none;padding:0 6px;display:grid;gap:8px;color:var(--s1);font-size:15px}
 .card li{display:flex;gap:10px;align-items:flex-start}
 .card li svg{flex:none;width:16px;height:16px;margin-top:4px;color:var(--accent)}
@@ -120,6 +122,24 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
 .gotrow b{display:block;font-size:16px;color:#fff}
 .gotrow span{display:block;font-size:14px;color:var(--s1)}
 .more h2,.friend h2{font:900 26px/1.05 var(--f-display);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:18px}
+.card.ip{cursor:default}
+.setbox{position:relative;overflow:hidden;border-color:#7A1B22;background:linear-gradient(160deg,#1A0D10 0%,var(--surface) 55%)}
+.setbox .eyebrow{display:inline-block;padding:5px 12px;border:1px solid var(--logo-red);border-radius:999px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.sethead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:20px}
+.sethead h2{font:900 clamp(30px,4.4vw,46px)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
+.setprice{font:900 clamp(40px,5vw,56px)/1 var(--f-display);white-space:nowrap}
+.setprice s{font:500 20px var(--f-body);color:var(--muted);margin-left:10px}
+.setlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:20px}
+.setitem{display:flex;flex-direction:column;gap:10px;padding:10px 10px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--ground)}
+.setitem img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--rule);display:block}
+.setitem .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-inline:4px}
+.setitem b{font:900 18px/1.1 var(--f-display);text-transform:uppercase}
+.setitem s{color:var(--muted);font-size:15px}
+.setitem p{padding-inline:4px;font-size:14px;color:var(--s1)}
+.setitem .tagos{margin-inline:4px}
+.setgo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.setgo .btn{min-width:240px}
+.setgo .msg{margin:0}
 .card.ip{cursor:default}
 .card.ip:hover{border-color:var(--rule)}
 .card .tagos{align-self:flex-start;justify-self:start;margin-inline:6px;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;font-size:13px;color:var(--s2)}
@@ -202,7 +222,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
         <p class="msg" id="claimMsg" role="status"></p>
       </div>
     </div>
-    <p class="fine" id="fine">One app per email. Both if you have two or more of our apps.</p>
+    <p class="fine" id="fine">One app per email.</p>
 
   </section>
   <section class="wrap" id="done" hidden>
@@ -211,15 +231,21 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
         <h2>Your gift is on its way</h2>
         <div class="gotlist" id="gotList"></div>
       </div>
+      <div class="box friend" id="friend" hidden>
+        <h2>Share the gift</h2>
+        <p id="friendText"></p>
+        <div class="flink"><input id="friendLink" readonly aria-label="Gift link"><button class="btn" id="copyBtn" type="button">Copy gift link</button></div>
+        <p class="msg" id="copyMsg" role="status"></p>
+      </div>
+      <div class="box setbox" id="set" hidden>
+        <span class="eyebrow">Until Dec 31</span>
+        <div class="sethead"><h2>Add Pro and MixAlign</h2><span class="setprice" id="setPrice"></span></div>
+        <div class="setlist" id="setList"></div>
+        <div class="setgo"><button class="btn" id="setBtn" type="button"></button><p class="msg" id="setMsg" role="status"></p></div>
+      </div>
       <div class="box more" id="more" hidden>
         <h2 id="moreTitle">More from us</h2>
         <div class="grid ipgrid" id="ipGrid"></div>
-      </div>
-      <div class="box friend" id="friend" hidden>
-        <h2>Give one to a friend</h2>
-        <p>Send this link to one friend. They can pick a free app until Dec 31.</p>
-        <div class="flink"><input id="friendLink" readonly aria-label="Gift link"><button class="btn" id="copyBtn" type="button">Copy gift link</button></div>
-        <p class="msg" id="copyMsg" role="status"></p>
       </div>
   </section>
 </main>
@@ -230,10 +256,12 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
   var APPS = [
     { id: "vz", name: "Visualize", price: "$19", osLine: "Windows & Mac",
       pics: [["/img/visualize/3d-vector.jpg", "#051012"], ["/img/visualize/3d-room.jpg", "cover"], ["/img/visualize/visualize-hero.png", "cover"]],
-      feats: ["Stereo width and phase of every frequency, in a 3D cylinder", "See what cancels in mono, at a glance", "Your two speakers in a room, in 3D", "Loudness and true peak, the EBU R128 way"] },
-    { id: "mc", name: "MultiConsole", price: "$10", osLine: "Mac", soon: "Windows version is in the works. We'll email it to you when it's ready.",
+      why: "See stereo width at every frequency in 3D, catch phase problems, and analyze chords.",
+      feats: ["3D interactive visualizations of room acoustics"] },
+    { id: "mc", name: "MultiConsole", price: "$10", osLine: "Mac", soon: "The Windows version is coming soon. We'll email it to you when it's ready.",
       pics: [["/img/console/03-autotune.png", "cover"], ["/img/console/gift-knobs.png", "#0B0B0C"], ["/img/console/02-analysis.png", "cover"]],
-      feats: ["Live effects on everything your computer plays", "Arrange the knobs the way you like"],
+      why: "Check your computer audio in mono, and add effects to your system audio, live.",
+      feats: ["Arrange the knobs the way you like", "Live mix anything your computer plays"],
       knobs: ["Autotune", "Saturator", "Compressor", "Band Sweep", "Chorus", "Phaser", "Delay", "Reverb", "Limiter", "Mid / Side", "Width", "Gain"] }
   ];
   // Versions not out yet: the claim is saved and the code is emailed on release (server: GIFT_MAC_LIVE / GIFT_WIN_LIVE).
@@ -249,7 +277,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
       pics: [["/img/player/pro-editor-lanes.png", "cover"], ["/img/player/pro-audio-editor.png", "#000000"], ["/img/player/pro-midi-replay.png", "cover"]],
       feats: ["Everything in Instrument Player", "Pitch bend and mod wheel lanes, quantize strength, humanize", "MIDI Replay remembers 30 minutes", "An audio editor to save the part you want as WAV, MP3 or FLAC"] }
   };
-  var FRIEND = false;   // "Give one to a friend": screens only, no server part yet
+  var FRIEND = true;    // "Share the gift": needs the server with gift-share.js (PC-붙여넣기-4.md)
   var API = "https://ybk-license-webhook.ybkaudio.workers.dev";
   var DEMO = location.protocol === "file:" || /[?&]demo=1/.test(location.search) || /^(localhost|127\.)/.test(location.hostname);
   var $ = function (id) { return document.getElementById(id); };
@@ -260,10 +288,18 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
     $("heroTag").textContent = on ? "A gift from a friend" : TEXT.tag;
     $("lead").innerHTML = on ? "A friend who uses our apps sent you this gift. Pick one of these paid apps to keep for life. Merry Christmas!<small>Offer lasts until Dec 31</small>" : TEXT.lead;
     $("askTitle").textContent = on ? "Enter your email" : TEXT.ask;
-    $("fine").textContent = on ? "One app per gift link." : TEXT.fine;
+    $("fine").textContent = TEXT.fine;
   }
-  if (FRIEND && /[?&]from=/.test(location.search)) setFriend(true);
+  var FROM = (location.search.match(/[?&]from=([a-z0-9]{4,12})/) || [])[1] || "";
+  if (FRIEND && FROM) setFriend(true);
   var SLUG = { vz: "visualize", mc: "console" };
+  // "Complete the set": the server decides what's in it (the claim and the apps this email already has), the page only shows it.
+  var SETAPPS = {
+    playerpro: { name: "Instrument Player Pro", price: 20, os: "Windows", pic: "/img/player/pro-editor-lanes.png", line: "Play any VST3 instrument, with pitch bend and mod wheel lanes, 30 minutes of MIDI Replay and an audio editor" },
+    mixalign: { name: "MixAlign", price: 25, os: "Windows & Mac", pic: "/img/mixalign/mixalign-hero.png", line: "Compare every version of your song, aligned to the sample" },
+    visualize: { name: "Visualize", price: 19, os: "Windows & Mac", pic: "/img/visualize/3d-vector.jpg", line: "Stereo width and phase of every frequency, in 3D" },
+    console: { name: "MultiConsole", price: 10, os: "Mac", pic: "/img/console/03-autotune.png", line: "Live effects on everything your computer plays" }
+  };
 
   (function snow() {
     var s = document.querySelector(".snow"), n = innerWidth < 600 ? 28 : 56;
@@ -298,8 +334,9 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
       '<span class="tick"><svg><use href="#chk"/></svg></span><span class="gotTag">Claimed</span>' +
       picsHtml(a.name, a.pics) +
       '<div class="row"><h3>' + a.name + '</h3><span class="price">Free<s>' + a.price + '</s></span></div>' +
-      '<ul>' + a.feats.map(function (f) { return '<li><svg><use href="#chk"/></svg>' + f + "</li>"; }).join("") + "</ul>" +
+      '<p class="why">' + a.why + '</p>' +
       (a.knobs ? '<div class="knobs"><b>' + a.knobs.length + ' knobs</b>' + a.knobs.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</div>" : "") +
+      '<ul>' + a.feats.map(function (f) { return '<li><svg><use href="#chk"/></svg>' + f + "</li>"; }).join("") + "</ul>" +
       '<span class="tagos">' + a.osLine + "</span>" +
       (a.soon ? '<p class="soon">' + a.soon + "</p>" : "");
     wireStrip(el);
@@ -333,13 +370,21 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
     return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
   }
   // Preview only: any email passes with one app; "two@..." has two; "no@..." isn't found; "late@..." got an app after Dec 25
+  function demoSet(e, got) {
+    var have = /^pro@/.test(e) ? ["playerpro"] : [];
+    var items = ["playerpro", "mixalign"].filter(function (a) { return have.indexOf(a) === -1; });
+    if (items.length < 2) return null;
+    var prices = {}, price = 20, full = 0;
+    items.forEach(function (a) { prices[a] = a === "playerpro" && /^player@/.test(e) ? 10 : SETAPPS[a].price; full += prices[a]; });
+    return full - price < 5 ? null : { items: items, prices: prices, price: price, full: full };
+  }
   function demoIp(e) { if (state.friend) return "buy"; return /^pro@/.test(e) ? "" : /^player@/.test(e) ? "upgrade" : "buy"; }
   function demo(path, body) {
     return new Promise(function (res) {
       setTimeout(function () {
-        if (state.friend && path === "/gift/check") res({ ok: true, allow: 1, got: [], left: 1 });
-        else if (path === "/gift/check") res(/^late@/.test(body.email) ? { ok: false, message: "This gift is for people who got our apps before Dec 25." } : /^no@/.test(body.email) ? { ok: false, message: "Hmm, we can't find that email. Try the one you used to get our app." } : { ok: true, allow: /^two@/.test(body.email) ? 2 : 1, got: [], left: /^two@/.test(body.email) ? 2 : 1 });
-        else res(/^mc-/.test(body.pick) ? { ok: true, ip: demoIp(body.email), message: "Done! We'll email your MultiConsole license when the " + (body.pick === "mc-mac" ? "Mac" : "Windows") + " version is ready." } : { ok: true, ip: demoIp(body.email), message: "Done! Check your inbox for your Visualize license." });
+        if (state.friend && path === "/gift/check") res(/^full@/.test(body.email) ? { ok: false, code: "LINK_FULL", message: "This gift link has already been used by 3 friends." } : { ok: true, allow: 1, got: [], left: 1 });
+        else if (path === "/gift/check") res(/^late@/.test(body.email) ? { ok: false, message: "This gift is for people who got our apps before Dec 25." } : /^no@/.test(body.email) ? { ok: false, message: "Hmm, we can't find that email. Try the one you used to get our app." } : { ok: true, allow: 1, got: [], left: 1 });
+        else { var g = state.got.concat([SLUG[body.pick]]); res({ ok: true, ip: demoIp(body.email), set: demoSet(body.email, g), share: { code: "k7m2q9", reward: body.pick === "mc" ? "visualize" : "console" }, message: "Done! Check your inbox for your " + (body.pick === "mc" ? "MultiConsole" : "Visualize") + " license." }); }
       }, 500);
     });
   }
@@ -352,14 +397,19 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
     var email = $("email").value.trim(), m = $("mailMsg");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { m.className = "msg bad"; m.textContent = "That email doesn't look right."; return; }
     $("checkBtn").disabled = true; m.className = "msg"; m.textContent = "Checking…";
-    post("/gift/check", { email: email, website: $("website").value }).then(function (j) {
+    post("/gift/check", { email: email, from: FRIEND ? FROM : "", website: $("website").value }).then(function (j) {
       $("checkBtn").disabled = false;
       if (!j.ok) { m.className = "msg bad"; m.textContent = j.message || "Something went wrong. Try again?"; lock(); return; }
       state.email = email; state.ok = true; $("mailBox").classList.add("done"); m.className = "msg ok";
       state.allow = j.allow || 1; state.got = j.got || [];
       state.picks = state.picks.filter(function (id) { return state.got.indexOf(SLUG[id]) === -1; }).slice(0, Math.max(0, state.allow - state.got.length));
       paint();
-      if (j.already) { m.textContent = "You already got your gift. Check your inbox!"; return; }
+      if (j.already) {
+        m.textContent = "You already got your gift. Check your inbox!";
+        // Coming back: show the finish screen again with the same share link.
+        if (j.share) showDone(state.got.map(function (g) { return { id: g === "console" ? "mc" : "vz", msg: "Already sent. Check your inbox." }; }), "", null, j.share);
+        return;
+      }
       m.textContent = state.allow > 1 ? (state.got.length ? "Welcome back! One more app is yours." : "You have two or more of our apps, so both are yours.") : "Got it! Now pick your app.";
       $("apps").classList.remove("locked"); $("apps").classList.add("unlocked");
       if (innerWidth < 900) $("apps").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -367,31 +417,43 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
   });
   $("email").addEventListener("input", function () { if (state.ok && $("email").value.trim() !== state.email) lock(); });
   $("claimBtn").addEventListener("click", function () {
-    var m = $("claimMsg"), todo = state.picks.slice(), lines = [], bad = false, done = [], ipKind = "";
+    var m = $("claimMsg"), todo = state.picks.slice(), lines = [], bad = false, done = [], ipKind = "", set = null, share = null;
     if (!state.ok || !todo.length) return;
     $("claimBtn").disabled = true; m.className = "msg"; m.textContent = "Sending…";
     (function next() {
       if (!todo.length) {
         m.className = bad ? "msg bad" : "msg ok"; m.innerHTML = lines.join("<br>");
-        if (done.length) showDone(done, ipKind);
+        if (done.length) showDone(done, ipKind, set, share);
         state.picks = []; paint(); return;
       }
       var id = todo.shift();
-      post("/gift", { email: state.email, pick: id, website: $("website").value }).then(function (j) {
+      post("/gift", { email: state.email, pick: id, from: FRIEND ? FROM : "", website: $("website").value }).then(function (j) {
         lines.push(esc(j.message || (j.ok ? "Done!" : "Something went wrong. Try again?")));
         if (j.ok) state.got.push(SLUG[id]); else bad = true;
         if (j.ok && !j.already) done.push({ id: id, msg: j.message || "" });
         if (j.ip !== undefined) ipKind = j.ip;
+        if (j.ok) { set = j.set || null; share = j.share || null; }
         next();
       }).catch(function () { lines.push("Couldn't connect. Try again in a sec."); bad = true; next(); });
     })();
   });
-  function showDone(list, ip) {
+  function showDone(list, ip, set, share) {
     $("gotList").innerHTML = list.map(function (d) {
       var a = APPS.filter(function (x) { return x.id === d.id; })[0];
       return '<div class="gotrow"><img src="' + a.pics[0][0] + '" alt=""><div><b>' + a.name + "</b><span>" + esc(d.msg) + "</span></div></div>";
     }).join("");
-    var cards = ip === "buy" ? [["std", 0], ["pro", 0]] : ip === "upgrade" ? [["pro", 1]] : [];
+    $("set").hidden = !set;
+    if (set) {
+      $("setPrice").innerHTML = "$" + set.price + "<s>$" + set.full + "</s>";
+      $("setList").innerHTML = set.items.map(function (k) {
+        var a = SETAPPS[k];
+        return '<div class="setitem"><img src="' + a.pic + '" alt=""><div class="row"><b>' + a.name + "</b><s>$" + ((set.prices || {})[k] || a.price) + "</s></div><p>" + a.line + '</p><span class="tagos">' + a.os + "</span></div>";
+      }).join("");
+      $("setBtn").textContent = "Get both for $" + set.price;
+      $("setBtn").disabled = false; $("setMsg").textContent = "";
+    }
+    // The set already has Pro in it, so the single Instrument Player cards show only when there's no set.
+    var cards = set ? [] : ip === "buy" ? [["std", 0], ["pro", 0]] : ip === "upgrade" ? [["pro", 1]] : [];
     $("more").hidden = !cards.length;
     $("moreTitle").textContent = ip === "upgrade" ? "Upgrade to Instrument Player Pro" : "More from us";
     $("ipGrid").className = "grid ipgrid" + (cards.length === 1 ? " one" : "");
@@ -405,12 +467,26 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
         '<a class="go" href="' + (up ? "https://ybkaudio.com/player/#upgrade" : p.url) + '">' + (up ? "Upgrade to Pro" : p.go) + "</a></article>";
     }).join("");
     $("ipGrid").querySelectorAll(".card").forEach(wireStrip);
-    $("friend").hidden = !FRIEND || state.friend;
-    if (FRIEND) $("friendLink").value = "ybkaudio.com/gift/?from=" + (state.code || "k7m2q9");
+    // Share: anyone who claimed gets a link. The first friend who gets an app with it earns the sharer the other app.
+    $("friend").hidden = !FRIEND || !share;
+    if (FRIEND && share) {
+      $("friendLink").value = "ybkaudio.com/gift/?from=" + share.code;
+      $("friendText").textContent = (share.reward ? "We'll send you a license for " + SETAPPS[share.reward].name + " when someone claims a gift with this link. " : "") +
+        "Only invitation links can enter. Share with anyone who might like it.";
+    }
     ["hero", "form"].forEach(function (i) { $(i).hidden = true; });
     $("done").hidden = false;
     scrollTo(0, 0);
   }
+  $("setBtn").addEventListener("click", function () {
+    var m = $("setMsg");
+    $("setBtn").disabled = true; m.className = "msg"; m.textContent = "Opening checkout…";
+    if (DEMO) { setTimeout(function () { m.textContent = "Preview: checkout opens here."; $("setBtn").disabled = false; }, 500); return; }
+    post("/gift/set", { email: state.email }).then(function (j) {
+      if (j.ok && j.url) { location.href = j.url; return; }
+      $("setBtn").disabled = false; m.className = "msg bad"; m.textContent = j.message || "Something went wrong. Try again?";
+    }).catch(function () { $("setBtn").disabled = false; m.className = "msg bad"; m.textContent = "Couldn't connect. Try again in a sec."; });
+  });
   $("copyBtn").addEventListener("click", function () {
     var v = "https://" + $("friendLink").value, m = $("copyMsg");
     try { navigator.clipboard.writeText(v).then(function () { m.className = "msg ok"; m.textContent = "Copied!"; }, function () { $("friendLink").select(); }); }
@@ -419,7 +495,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
   // Preview only: switch between the cases. Not shown on the real page.
   if (DEMO && /[?&]cases=1/.test(location.search + location.hash) || window.GIFT_CASES) {
     FRIEND = true;
-    var CASES = [["One app", "one@example.com", false], ["Two apps", "two@example.com", false], ["Has Instrument Player", "player@example.com", false], ["Has Pro", "pro@example.com", false], ["Friend's link", "friend@example.com", true]];
+    var CASES = [["Picks one app", "one@example.com", false], ["Has Instrument Player", "player@example.com", false], ["Has Pro", "pro@example.com", false], ["Friend's link", "friend@example.com", true], ["Friend's link, used up", "full@example.com", true]];
     var bar = document.createElement("label"); bar.className = "pv";
     bar.innerHTML = '<select aria-label="Preview case">' + CASES.map(function (c, i) { return '<option value="' + i + '">' + c[0] + "</option>"; }).join("") + "</select>";
     document.body.appendChild(bar);
