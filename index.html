@@ -1357,7 +1357,7 @@ html.co-open{overflow:hidden}
       <a class="navlink nav-live" href="/visualize/" data-nav="visualize">Visualize</a>
       <a class="navlink nav-live" href="/mixalign/" data-nav="mixalign">MixAlign</a>
       <a class="navlink" href="/beatmaker/" data-nav="beatmaker">Beatmaker</a>
-      <a class="navlink" href="/multiconsole/" data-nav="midside">MultiConsole</a>
+      <a class="navlink nav-live" href="/multiconsole/" data-nav="midside">MultiConsole</a>
     </nav>
     <div class="info">
       <button type="button" class="info-btn" aria-label="Information" aria-haspopup="true" aria-expanded="false" aria-controls="info-menu">
@@ -1435,9 +1435,9 @@ html.co-open{overflow:hidden}
         </a>
         <a class="app-card" data-reveal style="--d:180ms" href="/multiconsole/">
           <img src="/img/console/01-main.png" alt="" loading="lazy">
-          <span class="status">In development</span>
-          <b>MultiConsole</b>
-          <span>A live mixing console for your PC audio</span>
+          <span class="status blue">Mac</span>
+          <span class="card-top"><b>MultiConsole</b><span class="card-price">$10</span></span>
+          <span>A live mixing console for your computer audio</span>
           <span class="go">See MultiConsole →</span>
         </a>
       </div>
@@ -1968,7 +1968,7 @@ html.co-open{overflow:hidden}
       <div class="prod-title">
         <div>
           <h2 data-copy="ms-name">MultiConsole</h2>
-          <p class="kicker" data-copy="ms-k">A live mixing console for your PC audio</p>
+          <p class="kicker" data-copy="ms-k">A live mixing console for your computer audio</p>
         </div>
       </div>
 
@@ -1976,41 +1976,45 @@ html.co-open{overflow:hidden}
         <img src="/img/console/01-main.png" width="1920" height="1080" alt="The full MultiConsole capsule with autotune, saturator, compressor, band sweep, chorus, delay, reverb, limiter, mid/side, width and gain, every display moving to the music and the pit reading 115 ms latency.">
       </a>
 
-      <!-- purchase -->
-      <div class="buy">
-        <div>
-          <h3 data-copy="ms-buy-h">Coming soon</h3>
-          <ul class="gets">
-            <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span data-copy="ms-g3">One activation, on the computer you install it on</span></li>
-          </ul>
+      <!-- MultiConsole: Mac only for now (owner 2026-12-25, $10). Windows waits for the driver's signature. -->
+      <div class="duo-box" id="ms-download">
+        <div class="duo vz">
+          <div class="vz-l">
+            <div class="duo-head"><p class="launch-eye"><span class="dot" aria-hidden="true"></span><span data-copy="ms-dl-eye">Mac</span></p><h3 data-copy="ms-card-h">Get MultiConsole</h3></div>
+            <p class="vz-label" data-copy="ms-why-h2">What you get</p>
+            <ul class="gets">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span>Eleven effects, live on everything your Mac plays.</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span>No driver to install. Needs macOS 14.2 or later.</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span data-copy="ms-g3">One activation, on the computer you install it on</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span>Windows version coming soon.</span></li>
+            </ul>
+          </div>
+          <div class="vz-r p">
+            <div class="duo-price"><div class="buy-total"><span data-copy="ms-total-l">Total</span><b data-copy="ms-total">$10.00</b></div></div>
+            <div class="duo-dl"><div class="dl-act">
+              <div class="dl-choice">
+                <a class="btn" href="https://ybk-license-webhook.ybkaudio.workers.dev/dl/console-mac?src=site" data-dl="console" data-os="mac">
+                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-copy="ms-dl-btn-mac">Download for Mac</span>
+                </a>
+              </div>
+            </div><p class="vz-dlnote" data-copy="ms-dl-note">The app asks for your license code when it opens.</p></div>
+            <div class="duo-buy"><button type="button" class="btn" data-buy="midside"><span data-copy="ms-buy-btn">Get MultiConsole License</span><span aria-hidden="true">→</span></button><p class="buy-links">By purchasing you agree to the <a href="/terms/">Terms</a>.</p></div>
+          </div>
         </div>
-        <div class="buy-side">
-          <div class="buy-total"><span data-copy="ms-soon-l">Status</span><b data-copy="ms-soon">In development</b></div>
-          <a class="btn" href="#subscribe" data-waitlist="console"><span data-copy="ms-notify-btn">Notify me when it’s out</span><span aria-hidden="true">→</span></a>
-        </div>
-
-
-
-        <div class="checkout" data-checkout="midside" hidden style="grid-column:1/-1">
-          <h4 data-copy="ms-co-h">Checkout is not open yet</h4>
-          <p data-copy="ms-co-p1">MultiConsole is still in development, so there’s nothing to buy yet. We left this button unconnected to a payment page on purpose.</p>
-          <p data-copy="ms-co-p2">Before this button works, three things have to happen:</p>
-          <ol>
-            <li data-copy="ms-co-1">The app reaches a releasable build, code-signed with a Windows installer.</li>
-            <li data-copy="ms-co-2">A checkout provider is connected, so card details go to them and never to us.</li>
-            <li data-copy="ms-co-3">Licensing is switched on, so a purchase issues a code that runs on one computer at a time and moves with you.</li>
-          </ol>
-          <p><a href="mailto:support@ybkaudio.com?subject=Tell%20me%20when%20MultiConsole%20is%20for%20sale" data-waitlist="console" data-copy="ms-co-cta">Notify me when MultiConsole is out →</a></p>
+        <div class="checkout" data-checkout="midside" hidden>
+          <h4 data-copy="ms-co-h">The payment window didn’t open</h4>
+          <p data-copy="ms-co-p1">Our payment provider’s checkout couldn’t load. This is usually an ad or tracker blocker, or a connection that dropped for a moment. Reload the page and press Purchase again.</p>
+          <p><a href="mailto:support@ybkaudio.com?subject=Can%E2%80%99t%20buy%20MultiConsole" data-copy="ms-co-cta">Still not working? Email us →</a></p>
         </div>
       </div>
-
       <div class="lic-box">
         <div class="breaks">
           <div class="keep">
             <h4 data-copy="ms-keep-h">Your license keeps working after</h4>
             <ul>
-              <li><span class="sym" aria-hidden="true">✓</span><span data-copy="ms-k1i">Resetting or reinstalling Windows on the same computer</span></li>
-              <li><span class="sym" aria-hidden="true">✓</span><span data-copy="ms-k2i">Windows updates, driver updates and app updates</span></li>
+              <li><span class="sym" aria-hidden="true">✓</span><span data-copy="ms-k1i">Resetting or reinstalling the operating system on the same computer</span></li>
+              <li><span class="sym" aria-hidden="true">✓</span><span data-copy="ms-k2i">System updates, driver updates and app updates</span></li>
               <li><span class="sym" aria-hidden="true">✓</span><span data-copy="ms-k3i">Swapping the drive, RAM, graphics card or monitor</span></li>
               <li><span class="sym" aria-hidden="true">✓</span><span data-copy="ms-k4i">Changing your audio interface, network or VPN</span></li>
             </ul>
@@ -2137,8 +2141,8 @@ html.co-open{overflow:hidden}
           <tr><th scope="row" data-copy="ms-s4t">Recording</th><td data-copy="ms-s4v">24-bit stereo WAV of the final output</td></tr>
           <tr><th scope="row" data-copy="ms-s5t">Latency</th><td data-copy="ms-s5v">Shown live; depends on your driver and which modules are on</td></tr>
           <tr><th scope="row" data-copy="ms-s6t">Presets</th><td data-copy="ms-s6v">Save and load; current state saves automatically</td></tr>
-          <tr><th scope="row" data-copy="ms-s7t">Requires</th><td data-copy="ms-s7v">Free VB-Audio Virtual Cable, or an interface with loop-back</td></tr>
-          <tr><th scope="row" data-copy="ms-s8t">Platform</th><td data-copy="ms-s8v">Windows 10 / 11</td></tr>
+          <tr><th scope="row" data-copy="ms-s7t">Requires</th><td data-copy="ms-s7v">Mac: macOS 14.2 or later, nothing else to install</td></tr>
+          <tr><th scope="row" data-copy="ms-s8t">Platform</th><td data-copy="ms-s8v">macOS 14.2+ (Apple silicon and Intel). Windows version coming soon</td></tr>
           <tr><th scope="row" data-copy="ms-s9t">Licence</th><td data-copy="ms-s9v">One computer at a time; move it to a new one from Settings once every 30 days</td></tr>
         </tbody>
       </table>
@@ -2735,7 +2739,7 @@ html.co-open{overflow:hidden}
       <dl class="hero-notes about-notes">
         <div class="note"><dt data-copy="ab-n1t">Platform</dt><dd data-copy="ab-n1d">Windows 10 &amp; 11, and macOS.</dd></div>
         <div class="note"><dt data-copy="ab-n2t">Licensing</dt><dd data-copy="ab-n2d">Each purchase comes with one code. It works on one computer at a time, and you can move it to a new one once every 30 days.</dd></div>
-        <div class="note"><dt data-copy="ab-n3t">Status</dt><dd data-copy="ab-n3d">Instrument Player, 432hz and Visualize are out now. MixAlign, Beatmaker and MultiConsole are in active development.</dd></div>
+        <div class="note"><dt data-copy="ab-n3t">Status</dt><dd data-copy="ab-n3d">Instrument Player, 432hz, Visualize and MixAlign are out now, and MultiConsole is out on Mac. Beatmaker is in active development.</dd></div>
       </dl>
     </div>
   </section>
@@ -3060,8 +3064,8 @@ html.co-open{overflow:hidden}
  },
  "midside": {
   "path": "/multiconsole/",
-  "title": "MultiConsole (coming soon): A live mixing console for your PC audio | YBK AUDIO",
-  "desc": "Coming soon. A desktop FX chain for everything your computer plays: autotune, saturator, compressor, band sweep, delay, reverb and more, live."
+  "title": "MultiConsole for Mac: A live mixing console for your computer audio | YBK AUDIO",
+  "desc": "Now on Mac, $10. A desktop FX chain for everything your computer plays: autotune, saturator, compressor, band sweep, delay, reverb and more, live."
  },
  "about": {
   "path": "/about/",
@@ -3325,10 +3329,10 @@ html.co-open{overflow:hidden}
       // MixAlign (public 2026-11-03): launch price id through Dec 3 (until 2026-12-04 00:00 KST), then the full price id; same date as the
       // worker's APP_PRICES.mixalign.launchUntil. No MixAlign checkout button exists on the site until launch day.
       mixalign: Date.now() < Date.parse('2026-12-04T00:00:00+09:00') ? 'pri_01m46jbfn58122byt5vw3smk46' : 'pri_01m46jarpx950g24djv1tb47ys',
-      mixalignFull: 'pri_01m46jarpx950g24djv1tb47ys'
-      // midside, beatmaker: still in development, so no price here -- their
-      // buttons show the "not open yet" panel. Console's live price exists in
-      // Paddle already (pri_01m26a93tt0edase9x5agnpjf0), deliberately unused.
+      mixalignFull: 'pri_01m46jarpx950g24djv1tb47ys',
+      // MultiConsole, $10, Mac only (live 2026-12-25)
+      midside: 'pri_01m26a93tt0edase9x5agnpjf0'
+      // beatmaker: still in development, so no price here -- its button shows the "not open yet" panel.
     }
   };
   // The SANDBOX values, if testing against sandbox is ever needed again:
