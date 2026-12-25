@@ -131,7 +131,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
 .setbox{position:relative;overflow:hidden;border-color:#7A1B22;background:linear-gradient(160deg,#1A0D10 0%,var(--surface) 55%)}
 .setbox .eyebrow{display:inline-block;padding:5px 12px;border:1px solid var(--logo-red);border-radius:999px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
 .sethead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:20px}
-.sethead h2{font:900 clamp(30px,4.4vw,46px)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
+.sethead h2{font:900 clamp(26px,3.4vw,38px)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
 .setprice{font:900 clamp(40px,5vw,56px)/1 var(--f-display);white-space:nowrap}
 .setprice s{font:500 20px var(--f-body);color:var(--muted);margin-left:10px}
 .setlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:20px}
@@ -143,9 +143,16 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
 .setitem s{color:var(--muted);font-size:15px}
 .setitem p{padding-inline:4px;font-size:14px;color:var(--s1)}
 .setitem .tagos{margin-inline:4px}
-.setgo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-.setgo .btn{min-width:240px}
-.setgo .msg{margin:0}
+.setgo{display:grid;gap:10px}
+.setgo .btn{position:relative;overflow:hidden;width:100%;height:68px;border-radius:14px;border:1px solid rgba(255,214,120,.55);background:linear-gradient(180deg,#E8343C 0%,#B51E26 100%);font:900 clamp(18px,2.2vw,22px)/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 4px rgba(232,184,74,.14),0 14px 36px rgba(224,38,47,.35);transition:transform .15s,box-shadow .2s,filter .2s}
+.setgo .btn::before{content:"";position:absolute;inset:0 auto 0 50%;width:22px;transform:translateX(-50%);background:linear-gradient(90deg,#C9962E,#F2CE6B 50%,#C9962E);opacity:.9}
+.setgo .btn::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.setgo .btn span{position:relative;z-index:1;padding:8px 18px;border-radius:10px;background:#C4232B;box-shadow:0 0 0 1px rgba(255,214,120,.35)}
+.setgo .btn:hover{background:linear-gradient(180deg,#F0444C 0%,#C2232B 100%);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 4px rgba(232,184,74,.22),0 18px 44px rgba(224,38,47,.45)}
+.setgo .btn:disabled{filter:saturate(.4) brightness(.7);transform:none}
+@keyframes shine{0%,60%{left:-40%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.setgo .btn::after{animation:none;display:none}}
+.setgo .msg{margin:0;text-align:center}
 .card.ip{cursor:default}
 .card.ip:hover{border-color:var(--rule)}
 .card .tagos{margin-top:auto;align-self:flex-start;justify-self:start;margin-inline:6px;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;font-size:13px;color:var(--s2)}
@@ -174,12 +181,18 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
 .scene .sky{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 8%,#cfe0ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 30%,#cfe0ff 50%,transparent 51%),radial-gradient(1px 1px at 46% 40%,#fff 50%,transparent 51%);opacity:.7;animation:tw 4s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.35}}
 .sceneart{position:relative;align-self:end}
-.sceneart img{display:block;width:100%;max-width:480px;height:auto;margin-inline:auto;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 0 40px rgba(255,233,168,.12))}
-.scenebody{position:relative;display:grid;gap:22px;align-content:end;padding-bottom:clamp(20px,2.4vw,30px)}
+.sceneart img{display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 0 40px rgba(255,233,168,.12))}
+.scenebody{position:relative;display:grid;gap:26px;align-content:end;padding-bottom:clamp(20px,2.4vw,30px)}
+.box.scene{min-height:clamp(560px,52vw,680px);padding-top:clamp(36px,5vw,64px)}
+.gothead .bigtick{width:60px!important;height:60px!important}
+.scene .gotrow{padding:12px}
+.scene .gotrow img{width:150px}
+.scene .gotrow b{font-size:19px}
+.scene .gotrow span{font-size:15px}
 .gothead{display:flex;align-items:center;gap:14px}
 .gothead .bigtick{flex:none;width:48px;height:48px;margin:0;box-shadow:0 0 36px var(--halo)}
 .gothead .bigtick svg{width:24px;height:24px}
-.gothead h2{font:900 clamp(28px,3.6vw,44px)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
+.gothead h2{font:900 clamp(32px,4.6vw,60px)/.98 var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
 .scene .gotlist{max-width:none;margin:0}
 .scene .gotrow{background:rgba(11,11,12,.7)}
 .scene .friend{padding:20px;border:1px solid #3A4A6E;border-radius:18px;background:linear-gradient(135deg,rgba(59,130,238,.16),rgba(11,11,12,.75) 60%);box-shadow:0 0 0 1px rgba(59,130,238,.08),0 18px 48px rgba(0,0,0,.35)}
@@ -194,7 +207,10 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
 .scene .msg:empty{display:none}
 @media (max-width:860px){
   .scene{grid-template-columns:1fr;padding-top:20px}
-  .sceneart img{max-width:300px}
+  .sceneart img{max-width:340px}
+  .box.scene{min-height:0;padding-top:24px}
+  .gothead .bigtick{width:44px!important;height:44px!important}
+  .scene .gotrow img{width:110px}
   .scenebody{padding-bottom:14px}
   .gothead .bigtick{width:40px;height:40px}
   .scene .friend{padding:16px 14px}
@@ -277,7 +293,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
           <div class="gothead"><span class="bigtick"><svg><use href="#chk"/></svg></span><h2>Your license is on its way</h2></div>
           <div class="gotlist" id="gotList"></div>
           <div class="friend" id="friend" hidden>
-            <h3>Share the link</h3>
+            <h3>Opportunity</h3>
             <p id="friendText"></p>
             <div class="flink"><input id="friendLink" readonly aria-label="Gift link"><button class="btn" id="copyBtn" type="button">Copy gift link</button><button class="btn share" id="shareBtn" type="button" hidden>Share</button></div>
             <p class="msg" id="copyMsg" role="status"></p>
@@ -286,7 +302,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
       </div>
       <div class="box setbox" id="set" hidden>
         <span class="eyebrow">Until Dec 31</span>
-        <div class="sethead"><h2>Add Pro and MixAlign</h2><span class="setprice" id="setPrice"></span></div>
+        <div class="sethead"><h2>A Christmas Offer bundle</h2><span class="setprice" id="setPrice"></span></div>
         <div class="setlist" id="setList"></div>
         <div class="setgo"><button class="btn" id="setBtn" type="button"></button><p class="msg" id="setMsg" role="status"></p></div>
       </div>
@@ -520,7 +536,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
           '<span class="tagos">' + a.os + "</span></article>";
       }).join("");
       $("setList").querySelectorAll(".card").forEach(wireStrip);
-      $("setBtn").textContent = "Get both for $" + set.price;
+      $("setBtn").innerHTML = "<span>Get both for $" + set.price + "</span>";
       $("setBtn").disabled = false; $("setMsg").textContent = "";
     }
     // The set already has Pro in it, so the single Instrument Player cards show only when there's no set.
