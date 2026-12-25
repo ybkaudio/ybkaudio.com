@@ -357,6 +357,25 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
   }
   var FROM = (location.search.match(/[?&]from=([a-z0-9]{4,12})/) || [])[1] || "";
   if (FRIEND && FROM) setFriend(true);
+  // Anonymous visit counts, same as the main site (Privacy section 2): a random number that lives only while the page is
+  // open, never the email. Pages: gift, giftok / giftno (email found or not), giftset (the $25 button).
+  var visitId = (function () {
+    var b = new Uint8Array(10);
+    crypto.getRandomValues(b);
+    return Array.prototype.map.call(b, function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+  })();
+  function track(step, page, source) {
+    if (DEMO) return;
+    try {
+      fetch(API + "/event", { method: "POST", keepalive: true, body: JSON.stringify({ step: step, page: page, source: source || "", visit: visitId,
+        device: matchMedia("(pointer:coarse)").matches ? "mobile" : "desktop" }) })["catch"](function () {});
+    } catch (e) {}
+  }
+  // friend-link = a share link, otherwise the site that linked here; empty = the email or typed in.
+  track("view", "gift", (function () {
+    if (FROM) return "friend-link";
+    try { var host = new URL(document.referrer).hostname.replace(/^www\./, ""); return host === "ybkaudio.com" ? "" : host; } catch (e) { return ""; }
+  })());
   var SLUG = { vz: "visualize", mc: "console" };
   // "Complete the set": the server decides what's in it (the claim and the apps this email already has), the page only shows it.
   var SETAPPS = {
@@ -479,6 +498,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
     $("checkBtn").disabled = true; m.className = "msg"; m.textContent = "Checking…";
     post("/gift/check", { email: email, from: FRIEND ? FROM : "", website: $("website").value }).then(function (j) {
       $("checkBtn").disabled = false;
+      track("claim_start", j.ok ? "giftok" : "giftno");
       if (!j.ok) { m.className = "msg bad"; m.textContent = j.message || "Something went wrong. Try again?"; lock(); return; }
       state.email = email; state.ok = true; $("mailBox").classList.add("done"); m.className = "msg ok";
       state.allow = j.allow || 1; state.got = j.got || [];
@@ -569,6 +589,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
     var m = $("setMsg");
     $("setBtn").disabled = true; m.className = "msg"; m.textContent = "Opening checkout…";
     if (DEMO) { setTimeout(function () { m.textContent = "Preview: checkout opens here."; $("setBtn").disabled = false; }, 500); return; }
+    track("buy_click", "giftset");
     post("/gift/set", { email: state.email }).then(function (j) {
       if (j.ok && j.url) { location.href = j.url; return; }
       $("setBtn").disabled = false; m.className = "msg bad"; m.textContent = j.message || "Something went wrong. Try again?";
