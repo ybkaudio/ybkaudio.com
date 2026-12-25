@@ -258,8 +258,8 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
       pics: [["/img/visualize/3d-vector.jpg", "#051012"], ["/img/visualize/3d-room.jpg", "cover"], ["/img/visualize/3d-image.jpg", "cover"]],
       why: "See stereo width at every frequency in 3D, catch phase problems, and analyze chords.",
       feats: ["3D interactive visualizations of room acoustics", "Play only the vocals, the instruments, or what cancels in mono"],
-      chipsTitle: "11 tools",
-      knobs: ["3D Vector", "3D Room", "3D Image", "3D Monitor", "Line", "Dots", "Heat", "Chords", "Key Detect", "LUFS", "Stems"] },
+      chipsTitle: "11 interactive display modes",
+      knobs: ["3D Vector", "3D Room", "3D Image", "3D Monitor", "Line", "Dots", "Heat", "Spectrum", "Waterfall", "Chords", "Loudness"] },
     { id: "mc", name: "MultiConsole", price: "$10", osLine: "Mac", soon: "The Windows version is coming soon. We'll email it to you when it's ready.",
       pics: [["/img/console/03-autotune.png", "cover"], ["/img/console/gift-knobs.png", "#0B0B0C"], ["/img/console/02-analysis.png", "cover"]],
       why: "Check your computer audio in mono, and add effects to your system audio, live.",
@@ -337,7 +337,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,2
       picsHtml(a.name, a.pics) +
       '<div class="row"><h3>' + a.name + '</h3><span class="price">Free<s>' + a.price + '</s></span></div>' +
       '<p class="why">' + a.why + '</p>' +
-      (a.knobs ? '<div class="knobs"><b>' + (a.chipsTitle || a.knobs.length + ' knobs') + '</b>' + a.knobs.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</div>" : "") +
+      (a.knobs ? '<div class="knobs"><b>' + (a.chipsTitle || a.knobs.length + ' knobs you can control computer audio with') + '</b>' + a.knobs.map(function (k) { return "<span>" + k + "</span>"; }).join("") + "</div>" : "") +
       '<ul>' + a.feats.map(function (f) { return '<li><svg><use href="#chk"/></svg>' + f + "</li>"; }).join("") + "</ul>" +
       '<span class="tagos">' + a.osLine + "</span>" +
       (a.soon ? '<p class="soon">' + a.soon + "</p>" : "");
